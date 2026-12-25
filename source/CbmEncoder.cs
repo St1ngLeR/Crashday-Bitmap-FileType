@@ -8,7 +8,7 @@ internal readonly record struct ColorFrequency(int Key, int Count);
 
 internal static class CbmEncoder
 {
-    private static readonly HashSet<int> TextureDimensions = [4, 8, 16, 32, 64, 128, 256];
+    private static readonly HashSet<int> TextureDimensions = [4, 8, 16, 32, 64, 128, 256, 512];
 
     public static bool IsTextureSize(int width, int height) => TextureDimensions.Contains(width) && TextureDimensions.Contains(height);
 

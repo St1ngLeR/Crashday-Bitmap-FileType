@@ -1,8 +1,8 @@
-using PaintDotNet;
+using PaintDotNet.FileTypes;
 
 namespace CBMFileType;
 
 public sealed class CbmFileTypeFactory : IFileTypeFactory
 {
-    public FileType[] GetFileTypeInstances() => [new CbmFileTypePlugin()];
+    public IFileType[] CreateFileTypes(IFileTypeHost host) => [new CbmFileTypePlugin(host)];
 }
