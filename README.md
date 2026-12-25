@@ -1,13 +1,13 @@
 # Crashday Bitmap FileType
-A Paint.NET file type plugin that adds support for opening Crashday Self-Playing Demo `.cbm` textures
+A Paint.NET file type plugin that adds support for opening Crashday Self-Playing Demo and Pre-Alpha 0.6x `.cbm` textures
 
 <img src="https://github.com/fxkCD/Crashday-Bitmap-FileType/blob/main/scr/1.png"/>
 <img src="https://github.com/fxkCD/Crashday-Bitmap-FileType/blob/main/scr/2.png"/>
 
 ## Compatibility
-This plugin is built with the Paint.NET 4.3.12 API and tested on Paint.NET 5.1.9
+This plugin is built with the Paint.NET 5.2.0 API and tested on Paint.NET 5.2.0
 
-Required version: Paint.NET 4.3 or newer
+Required version: Paint.NET 5.2.0 or newer
 
 ## Installation
 Build or download `.dll` from the releases and put it into:
@@ -21,27 +21,16 @@ Build or download `.dll` from the releases and put it into:
 ## Limitations
 - CBM images use an indexed palette with a maximum of 256 colors
 - Saving may slightly change colors because the image is converted to the CBM palette format
-- Dimensions must be `4`, `8`, `16`, `32`, `64`, `128`, or `256` pixels
+- Dimensions must be `4`, `8`, `16`, `32`, `64`, `128`, `256` (for FlyDemo) or `512` (for Pre-Alpha) pixels
 
-## Building
+## Build
+Install the .NET 11 SDK, then run from `source`:
 
-### Requirements
-
-- .NET SDK
-- Paint.NET 4.3.12 API assemblies (you can just download Paint.NET 4.3.12 Portable)
-
-The following Paint.NET assemblies are required:
-
-```text
-PaintDotNet.Base.dll
-PaintDotNet.Core.dll
-PaintDotNet.Data.dll
+```powershell
+dotnet restore
+dotnet build -c Release
 ```
 
-Run the following command from the repository root:
+The output DLL is in `bin/Release/net11.0-windows/`.
 
-```text
-dotnet build CBMFileType.csproj -c Release -p:PaintDotNetPath="Directory with Paint.NET 4.3.12 API assemblies (for example D:\Tools\paint.net-4.3.12)"
-```
-Compiled `.dll` will appear at **bin\Release\net6.0-windows**
-
+Install the DLL in Paint.NET's FileTypes plugin folder and restart Paint.NET.
